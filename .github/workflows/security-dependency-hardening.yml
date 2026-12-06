@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          persist-credentials: false
+          persist-credentials: true
+      - name: Remove checkout credentials before dependency commands
+        run: git config --local --unset-all http.https://github.com/.extraheader || true
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
